@@ -1,0 +1,378 @@
+/* SPDX-License-Identifier: MIT — see LICENSE */
+/* CoT PRNG Cheat — sidebar block & options toggle styles */
+
+/* ------------------------------------------------------------------ */
+/* 侧边栏 PRNG 块                                                      */
+/* ------------------------------------------------------------------ */
+
+.cot-prngcheat-block {
+	--cot-prngcheat-accent: #d983b0;
+	--cot-prngcheat-accent-soft: #f0afcd;
+	--cot-prngcheat-accent-strong: #ffd7ea;
+	--cot-prngcheat-line: hsl(0, 0%, 27%);
+	--cot-prngcheat-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+	position: relative;
+	box-sizing: border-box;
+	color: #e9e4e6;
+	background: #191718;
+	line-height: 1.35;
+}
+
+.cot-prngcheat-block *,
+.cot-prngcheat-toggle-row * {
+	box-sizing: border-box;
+}
+
+.cot-prngcheat-block [hidden] {
+	display: none !important;
+}
+
+/* 顶栏：PRNG + 徽章 | 当前 pull (+ 当前段落累计消耗) */
+
+.cot-prngcheat-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4em;
+	min-height: 1.85em;
+	padding: 0.32em 0.5em 0.28em;
+	background:
+		linear-gradient(180deg, rgba(217, 131, 176, 0.14), rgba(217, 131, 176, 0.035) 70%, rgba(0, 0, 0, 0)),
+		#1b191a;
+	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+}
+
+.cot-prngcheat-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	color: #f4edf1;
+}
+
+.cot-prngcheat-badge {
+	display: inline-block;
+	padding: 0 0.42em;
+	border: 1px solid rgba(240, 175, 205, 0.45);
+	border-radius: 999px;
+	background: rgba(217, 131, 176, 0.2);
+	color: var(--cot-prngcheat-accent-soft);
+	font-size: 0.82em;
+	font-weight: 600;
+	line-height: 1.55;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+.cot-prngcheat-stat {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.28em;
+	flex: 0 0 auto;
+	font-family: var(--cot-prngcheat-mono);
+	font-size: 0.72em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cot-prngcheat-pull {
+	color: #f6eef2;
+	font-weight: 700;
+}
+
+.cot-prngcheat-delta {
+	color: var(--cot-prngcheat-accent-soft);
+	font-size: 0.92em;
+	font-weight: 700;
+}
+
+/* 消耗后的柔和数字高亮（由 JS 添加 .cot-prngcheat-flash） */
+.cot-prngcheat-pull,
+.cot-prngcheat-delta,
+.cot-prngcheat-last-val {
+	transition: color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.cot-prngcheat-flash {
+	animation: cot-prngcheat-flash 0.65s ease-out;
+}
+
+@keyframes cot-prngcheat-flash {
+	0% {
+		color: #fff;
+		text-shadow: 0 0 8px rgba(240, 175, 205, 0.95), 0 0 2px rgba(255, 255, 255, 0.9);
+	}
+	55% {
+		color: var(--cot-prngcheat-accent-strong);
+		text-shadow: 0 0 5px rgba(240, 175, 205, 0.55);
+	}
+	100% {
+		text-shadow: 0 0 0 rgba(240, 175, 205, 0);
+	}
+}
+
+/* 快捷按钮行：4 列等宽，贴合原生深色网格按钮质感 */
+
+.cot-prngcheat-quick {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cot-prngcheat-block .cot-prngcheat-btn {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0.34em 0.12em;
+	border: 0;
+	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-radius: 0;
+	background: #222;
+	color: #ece6e9;
+	font-family: inherit;
+	font-size: 0.76em;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	text-wrap: nowrap;
+	cursor: pointer;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+	transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cot-prngcheat-block .cot-prngcheat-btn:hover:not(:disabled) {
+	background: #3a3437;
+	color: #fff;
+	border-color: hsl(0, 0%, 40%);
+	box-shadow: inset 0 0 0 1px rgba(240, 175, 205, 0.16);
+}
+
+.cot-prngcheat-block .cot-prngcheat-btn:active:not(:disabled) {
+	background: #2a2527;
+}
+
+.cot-prngcheat-block .cot-prngcheat-btn:focus-visible {
+	outline: 2px solid var(--cot-prngcheat-accent-soft);
+	outline-offset: -2px;
+}
+
+.cot-prngcheat-block .cot-prngcheat-btn:disabled {
+	background: #1c1a1b;
+	color: #9a9196;
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* 展开/收起按钮的激活态 */
+.cot-prngcheat-block .cot-prngcheat-drawer-toggle.cot-prngcheat-active,
+.cot-prngcheat-block .cot-prngcheat-drawer-toggle.cot-prngcheat-active:hover:not(:disabled) {
+	background: rgba(217, 131, 176, 0.22);
+	color: var(--cot-prngcheat-accent-strong);
+	box-shadow: inset 0 0 0 1px rgba(240, 175, 205, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* PRNG 未启用提示 */
+.cot-prngcheat-status {
+	padding: 0.34em 0.55em;
+	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	background: rgba(217, 131, 176, 0.08);
+	color: var(--cot-prngcheat-accent-soft);
+	font-size: 0.7em;
+	letter-spacing: 0.02em;
+}
+
+/* 简短反馈区：最近一次消耗的末位骰值 */
+.cot-prngcheat-last {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5em;
+	padding: 0.22em 0.55em;
+	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	background: #171516;
+	color: rgba(255, 255, 255, 0.58);
+	font-size: 0.68em;
+}
+
+.cot-prngcheat-last-label {
+	letter-spacing: 0.04em;
+}
+
+.cot-prngcheat-last-val {
+	font-family: var(--cot-prngcheat-mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--cot-prngcheat-accent-soft);
+}
+
+/* 可折叠高级抽屉 */
+
+.cot-prngcheat-drawer {
+	padding: 0.48em 0.55em 0.52em;
+	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	background: #171516;
+	box-shadow: inset 0 6px 10px -8px rgba(0, 0, 0, 0.8);
+}
+
+.cot-prngcheat-custom {
+	display: flex;
+	align-items: stretch;
+	gap: 0.32em;
+}
+
+.cot-prngcheat-block .cot-prngcheat-input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	margin: 0;
+	padding: 0.3em 0.45em;
+	border: 1px solid hsl(0, 0%, 32%);
+	border-radius: 2px;
+	background: #100f10;
+	color: #f4eef1;
+	font-family: var(--cot-prngcheat-mono);
+	font-size: 0.78em;
+	line-height: 1.4;
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.cot-prngcheat-block .cot-prngcheat-input:focus {
+	outline: none;
+	border-color: rgba(240, 175, 205, 0.75);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(217, 131, 176, 0.18);
+}
+
+.cot-prngcheat-block .cot-prngcheat-input.cot-prngcheat-invalid {
+	border-color: #e08d8d;
+	box-shadow: 0 0 0 2px rgba(224, 141, 141, 0.16);
+}
+
+.cot-prngcheat-block .cot-prngcheat-input:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.cot-prngcheat-block .cot-prngcheat-roll {
+	flex: 0 0 auto;
+	width: auto;
+	min-width: 3.8em;
+	padding: 0.3em 0.62em;
+	border: 1px solid hsl(0, 0%, 34%);
+	border-radius: 2px;
+	background: #2b2428;
+	color: var(--cot-prngcheat-accent-strong);
+	font-size: 0.76em;
+	letter-spacing: 0.04em;
+}
+
+.cot-prngcheat-block .cot-prngcheat-roll:hover:not(:disabled) {
+	background: #3a2f35;
+	border-color: rgba(240, 175, 205, 0.55);
+	color: #fff;
+	box-shadow: 0 0 0 1px rgba(240, 175, 205, 0.15);
+}
+
+.cot-prngcheat-error {
+	margin-top: 0.4em;
+	padding: 0.25em 0.4em;
+	border-left: 2px solid #e08d8d;
+	border-radius: 0 2px 2px 0;
+	background: rgba(224, 141, 141, 0.08);
+	color: #f0b6b6;
+	font-size: 0.7em;
+	line-height: 1.4;
+}
+
+/* 信息区：等宽紧凑字体 */
+.cot-prngcheat-info {
+	display: grid;
+	gap: 0.12em;
+	margin-top: 0.45em;
+	font-family: var(--cot-prngcheat-mono);
+	font-size: 0.66em;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.74);
+}
+
+.cot-prngcheat-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5em;
+}
+
+.cot-prngcheat-key {
+	flex: 0 0 auto;
+	color: rgba(255, 255, 255, 0.58);
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.cot-prngcheat-val {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-align: right;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #e9dfe4;
+	font-variant-numeric: tabular-nums;
+}
+
+.cot-prngcheat-info-seed {
+	color: #f0c6dc;
+}
+
+.cot-prngcheat-info-preview {
+	color: #e8d4f4;
+}
+
+/* ------------------------------------------------------------------ */
+/* Options → Cheat 开关行                                              */
+/* ------------------------------------------------------------------ */
+
+.cot-prngcheat-toggle-row .cot-prngcheat-hint {
+	display: block;
+	margin-top: 0.2em;
+	font-size: 0.82em;
+	line-height: 1.45;
+	opacity: 0.72;
+}
+
+.cot-prngcheat-toggle-row .cot-prngcheat-toggle-label {
+	display: inline-block;
+	cursor: pointer;
+}
+
+.cot-prngcheat-toggle-row .cot-prngcheat-toggle {
+	margin: 0 0.3em 0 0;
+	vertical-align: middle;
+	accent-color: #d983b0;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* 降低动效偏好                                                        */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+	.cot-prngcheat-flash {
+		animation: none;
+	}
+
+	.cot-prngcheat-block .cot-prngcheat-btn,
+	.cot-prngcheat-pull,
+	.cot-prngcheat-delta,
+	.cot-prngcheat-last-val {
+		transition: none;
+	}
+}

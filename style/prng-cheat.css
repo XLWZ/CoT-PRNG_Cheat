@@ -42,6 +42,10 @@
 		#1b191a;
 	border-right: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
 	border-bottom: var(--storymenu-button-border-style, 1px solid var(--cot-prngcheat-line));
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: rgba(217, 131, 176, 0.22);
 }
 
 .cot-prngcheat-title {
@@ -142,6 +146,10 @@
 	text-transform: none;
 	text-wrap: nowrap;
 	cursor: pointer;
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: rgba(217, 131, 176, 0.22);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 	transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -352,6 +360,7 @@
 .cot-prngcheat-toggle-row .cot-prngcheat-toggle-label {
 	display: inline-block;
 	cursor: pointer;
+	touch-action: manipulation;
 }
 
 .cot-prngcheat-toggle-row .cot-prngcheat-toggle {
@@ -359,6 +368,30 @@
 	vertical-align: middle;
 	accent-color: #d983b0;
 	cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* 移动端 / 触控设备：更大的点击热区与 Mod 管理器底部留白              */
+/* ------------------------------------------------------------------ */
+
+@media (pointer: coarse), (max-width: 700px) {
+	.cot-prngcheat-block {
+		margin-bottom: 2.4em;
+	}
+
+	.cot-prngcheat-block .cot-prngcheat-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.35em;
+		/* 按钮自身 font-size 为 0.76em，2.35em 约 29px；再以 36px 兜底，保证触控热区。 */
+		min-height: max(2.35em, 36px);
+	}
+
+	.cot-prngcheat-block .cot-prngcheat-input {
+		min-height: 2.35em;
+		min-height: max(2.35em, 36px);
+	}
 }
 
 /* ------------------------------------------------------------------ */

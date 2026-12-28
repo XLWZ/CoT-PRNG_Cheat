@@ -1,0 +1,16 @@
+{
+  "name": "cot-prng-cheat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Course of Temptation PRNG sequence advance cheat mod",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "jquery": "3.7.1",
+    "jsdom": "31.2.0"
+  }
+}

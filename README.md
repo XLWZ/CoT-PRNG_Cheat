@@ -1,5 +1,7 @@
 # CoT PRNG Cheat / CoT PRNG 序列作弊
 
+[![CI](https://github.com/XLWZ/CoT-PRNG_Cheat/actions/workflows/ci.yml/badge.svg)](https://github.com/XLWZ/CoT-PRNG_Cheat/actions/workflows/ci.yml)
+
 **语言 / Language:** [中文](#中文) | [English](#english)
 
 面向 **Course of Temptation**（SugarCube 2 + ModLoader）的轻量作弊向 Mod，为开启作弊的玩家提供一个顺手、美观的 **PRNG 序列消耗面板**，方便通过 SL（读档 / 后退）改变随机事件结果。
@@ -99,20 +101,22 @@ PRNG 作弊                    #42 (+3)
 ### 文件结构
 
 ```
-boot.json                 # ModLoader 清单（无额外插件依赖）
-README.md                 # 本双语说明
-LICENSE                   # MIT + No Capture License (MITNC-1.1)
-package.json              # 测试依赖与 npm 脚本（不打包）
-package-lock.json         # 锁定测试依赖版本
-scripts/package.py        # 按 boot.json 生成 dist/CoT-PRNG_Cheat-v<版本>.zip
-src/prng-cheat.js         # Mod 主逻辑（前置防御性分号）
-style/prng-cheat.css      # 侧边栏块与选项行样式
-test/run-tests.mjs        # jsdom 单元测试
-test/real-game-check.mjs  # 可选：无头 Chromium 真实游戏冒烟检查
-test/README.md            # 测试说明
+.github/workflows/ci.yml      # CI：运行单元测试并构建 Mod 压缩包
+.github/workflows/release.yml # CD：校验标签版本、测试、打包并发布 GitHub Release
+boot.json                     # ModLoader 清单（无额外插件依赖）
+README.md                     # 本双语说明
+LICENSE                       # MIT + No Capture License (MITNC-1.1)
+package.json                  # 测试依赖与 npm 脚本（不打包）
+package-lock.json             # 锁定测试依赖版本
+scripts/package.py            # 按 boot.json 生成 dist/CoT-PRNG_Cheat-v<版本>.zip
+src/prng-cheat.js             # Mod 主逻辑（前置防御性分号）
+style/prng-cheat.css          # 侧边栏块与选项行样式
+test/run-tests.mjs            # jsdom 单元测试
+test/real-game-check.mjs      # 可选：无头 Chromium 真实游戏冒烟检查
+test/README.md                # 测试说明
 ```
 
-### 开发与测试
+### 开发与 CI/CD
 
 要求：Node.js 22.22.2+、24.15+ 或 26+（jsdom 31 的要求）、Python 3（仅打包需要）。
 
@@ -135,6 +139,13 @@ COT_TEST_DEPS=/path/to/node_modules node test/run-tests.mjs
 ```bash
 python3 scripts/package.py --expect-version v1.0.0
 ```
+
+GitHub Actions 工作流（位于 `.github/workflows/`）：
+
+- **CI**（`ci.yml`）：推送到 `master` / `dev`、提交 Pull Request 或手动触发时，在 Node 22/24 上运行单元测试，并按 `boot.json` 声明的文件列表构建 Mod 压缩包，作为构建产物上传。
+- **Release**（`release.yml`）：推送形如 `v1.0.0` 的标签（或手动指定标签）时，先运行测试，校验标签与 `boot.json` 中的 `version` 一致，再打包并创建 GitHub Release，附带 `CoT-PRNG_Cheat-v<版本>.zip`。
+
+发布新版本时，先同步更新 `boot.json`（以及 `package.json`、`README.md` 中的版本号），提交后创建并推送标签，例如：`git tag -s v1.0.0 -m "Release v1.0.0" && git push origin v1.0.0`。
 
 单元测试覆盖：
 
@@ -298,20 +309,22 @@ To uninstall, remove the sideloaded mod in the Mod Manager and reload.
 ### File layout
 
 ```
-boot.json                 # ModLoader manifest (no extra plugin dependencies)
-README.md                 # this bilingual document
-LICENSE                   # MIT + No Capture License (MITNC-1.1)
-package.json              # test dependencies and npm scripts (not packaged)
-package-lock.json         # locked test dependency versions
-scripts/package.py        # builds dist/CoT-PRNG_Cheat-v<version>.zip from boot.json
-src/prng-cheat.js         # mod logic (defensive leading semicolon)
-style/prng-cheat.css      # sidebar block and options row styles
-test/run-tests.mjs        # jsdom unit tests
-test/real-game-check.mjs  # optional headless Chromium real-game smoke check
-test/README.md            # test notes
+.github/workflows/ci.yml      # CI: runs unit tests and builds the mod archive
+.github/workflows/release.yml # CD: verifies tag version, tests, packages and publishes a GitHub Release
+boot.json                     # ModLoader manifest (no extra plugin dependencies)
+README.md                     # this bilingual document
+LICENSE                       # MIT + No Capture License (MITNC-1.1)
+package.json                  # test dependencies and npm scripts (not packaged)
+package-lock.json             # locked test dependency versions
+scripts/package.py            # builds dist/CoT-PRNG_Cheat-v<version>.zip from boot.json
+src/prng-cheat.js             # mod logic (defensive leading semicolon)
+style/prng-cheat.css          # sidebar block and options row styles
+test/run-tests.mjs            # jsdom unit tests
+test/real-game-check.mjs      # optional headless Chromium real-game smoke check
+test/README.md                # test notes
 ```
 
-### Development and testing
+### Development and CI/CD
 
 Requirements: Node.js 22.22.2+, 24.15+, or 26+ (required by jsdom 31), Python 3 (packaging only).
 
@@ -334,6 +347,13 @@ The packaging script also supports version checking:
 ```bash
 python3 scripts/package.py --expect-version v1.0.0
 ```
+
+GitHub Actions workflows (under `.github/workflows/`):
+
+- **CI** (`ci.yml`): on pushes to `master` / `dev`, pull requests, or manual triggers, runs unit tests on Node 22/24 and builds the mod archive from the file lists declared in `boot.json`, uploading it as a build artifact.
+- **Release** (`release.yml`): when a tag such as `v1.0.0` is pushed (or a tag is specified manually), runs tests first, verifies the tag matches `version` in `boot.json`, then packages the mod and creates a GitHub Release with `CoT-PRNG_Cheat-v<version>.zip` attached.
+
+When releasing a new version, update `boot.json` (as well as the version in `package.json` and `README.md`) first, commit, then create and push the tag, for example: `git tag -s v1.0.0 -m "Release v1.0.0" && git push origin v1.0.0`.
 
 The unit tests cover:
 

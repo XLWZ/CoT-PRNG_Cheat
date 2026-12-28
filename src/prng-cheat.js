@@ -520,6 +520,8 @@
 		input.setAttribute('max', String(MAX_STEPS));
 		input.setAttribute('step', '1');
 		input.setAttribute('inputmode', 'numeric');
+		input.setAttribute('enterkeyhint', 'done');
+		input.setAttribute('pattern', '[0-9]*');
 		input.setAttribute('aria-label', L('自定义步数（1 ~ 10000 的整数）', 'Custom steps (whole number from 1 to 10,000)'));
 		input.value = (typeof S.customSteps === 'string' && S.customSteps !== '') ? S.customSteps : String(DEFAULT_STEPS);
 		var roll = el('button', 'cot-prngcheat-btn cot-prngcheat-roll', L('消耗', 'Roll'));

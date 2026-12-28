@@ -1,0 +1,20 @@
+{
+  "name": "CoT PRNG Cheat",
+  "nickName": {
+    "cn": "CoT PRNG 序列作弊",
+    "en": "CoT PRNG Cheat"
+  },
+  "version": "1.0.0",
+  "styleFileList": [
+    "style/prng-cheat.css"
+  ],
+  "scriptFileList": [
+    "src/prng-cheat.js"
+  ],
+  "tweeFileList": [],
+  "imgFileList": [],
+  "additionFile": [
+    "README.md",
+    "LICENSE"
+  ]
+}

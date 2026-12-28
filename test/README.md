@@ -23,7 +23,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
 
 `test/run-tests.mjs` 会优先从 `COT_TEST_DEPS` 指定的目录 `require('jsdom')` 与 `require('jquery')`；未设置时从本仓库的 `node_modules` 解析。
 
-当前测试共 **331** 项断言（`ALL PASSED (331 checks)`）。
+当前测试共 **334** 项断言（`ALL PASSED (334 checks)`）。
 
 ## 覆盖内容
 

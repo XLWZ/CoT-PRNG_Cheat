@@ -101,7 +101,7 @@ PRNG 作弊                    #42 (+3)
 ```
 boot.json                 # ModLoader 清单（无额外插件依赖）
 README.md                 # 本双语说明
-LICENSE                   # MIT License
+LICENSE                   # MIT + No Capture License (MITNC-1.1)
 package.json              # 测试依赖与 npm 脚本（不打包）
 package-lock.json         # 锁定测试依赖版本
 scripts/package.py        # 按 boot.json 生成 dist/CoT-PRNG_Cheat-v<版本>.zip
@@ -199,7 +199,7 @@ window.COTPrngCheat.hasModI18N()               // 是否检测到 ModI18N
 
 ### 许可证
 
-本项目（Mod 的代码、样式、文档与压缩包）采用 **MIT License**，详见 [LICENSE](LICENSE)。
+本项目（Mod 的代码、样式、文档与压缩包）采用 **MIT + No Capture License (`MITNC-1.1`)**（`LicenseRef-MITNC-1.1`，源码可用许可证），详见 [LICENSE](LICENSE)。
 
 > 注意：本 Mod 不包含、也不授权《Course of Temptation》游戏本体及其素材；游戏本体版权归其原作者所有。`WhoIsHere`、`ModI18N` 等第三方 Mod 亦不属于本项目。
 
@@ -300,7 +300,7 @@ To uninstall, remove the sideloaded mod in the Mod Manager and reload.
 ```
 boot.json                 # ModLoader manifest (no extra plugin dependencies)
 README.md                 # this bilingual document
-LICENSE                   # MIT License
+LICENSE                   # MIT + No Capture License (MITNC-1.1)
 package.json              # test dependencies and npm scripts (not packaged)
 package-lock.json         # locked test dependency versions
 scripts/package.py        # builds dist/CoT-PRNG_Cheat-v<version>.zip from boot.json
@@ -398,6 +398,6 @@ window.COTPrngCheat.hasModI18N()               // whether ModI18N is detected
 
 ### License
 
-This project (mod code, styles, documentation and archives) is released under the **MIT License**; see [LICENSE](LICENSE).
+This project (mod code, styles, documentation and archives) is released under the **MIT + No Capture License (`MITNC-1.1`)** (`LicenseRef-MITNC-1.1`, source-available); see [LICENSE](LICENSE).
 
 > Note: this mod does not include or license the *Course of Temptation* game itself or its assets; the game remains the property of its author. Third-party mods such as `WhoIsHere` and `ModI18N` are not part of this project.

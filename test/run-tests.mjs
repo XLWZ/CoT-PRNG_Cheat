@@ -1091,12 +1091,20 @@ async function main() {
 		}
 
 		const pkg = JSON.parse(await readFile(PKG_JSON, 'utf8'));
+		assert(pkg.license === 'SEE LICENSE IN LICENSE', 'package.json license 指向 LICENSE（MITNC-1.1）');
 		assert(pkg.scripts && pkg.scripts.test === 'node test/run-tests.mjs', 'package.json test 脚本');
 		assert(pkg.scripts && pkg.scripts.package === 'python3 scripts/package.py', 'package.json package 脚本');
 		assert(pkg.devDependencies && pkg.devDependencies.jquery && pkg.devDependencies.jsdom, 'devDependencies 包含 jquery 与 jsdom');
 
 		const license = await readFile(LICENSE_JS, 'utf8');
-		assert(/MIT License/.test(license) && license.includes('Copyright (c) 2026 XLWZ <xlwzforever@outlook.com>'), 'LICENSE 为 MIT 且版权信息正确');
+		assert(
+			license.includes('MIT + No Capture License (MITNC-1.1)') &&
+			license.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.1') &&
+			license.includes('Copyright (c) 2026 XLWZ <xlwzforever@outlook.com>'),
+			'LICENSE 为 MITNC-1.1 且版权信息正确'
+		);
+		assert(modSource.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.1'), 'prng-cheat.js 包含 MITNC-1.1 SPDX 标识');
+		assert(cssSource.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.1'), 'prng-cheat.css 包含 MITNC-1.1 SPDX 标识');
 		const ignore = await readFile(IGNORE_JS, 'utf8');
 		for (const line of ['node_modules/', 'dist/', '.testdeps/']) {
 			assert(ignore.includes(line), '.gitignore 忽略 ' + line);

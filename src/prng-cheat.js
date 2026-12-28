@@ -1,5 +1,6 @@
 /*!
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  * CoT PRNG Cheat（CoT PRNG 序列作弊）v1.0.0
  *
  * 为 Course of Temptation（SugarCube 2 + ModLoader）提供开启作弊时的 PRNG 序列消耗控件：

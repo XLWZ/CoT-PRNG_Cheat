@@ -777,7 +777,10 @@
 		var raw = input ? input.value : S.customSteps;
 		S.customSteps = (typeof raw === 'string') ? raw : String(raw);
 
-		var check = validateSteps(raw);
+		var badInput = !!(input && input.validity && input.validity.badInput);
+		// <input type="number"> 对 "1e+" 等无法解析的输入会返回空 value 且标记 validity.badInput；
+		// 此时应提示“请输入整数”，而不是误报为“未输入步数”。
+		var check = badInput ? { ok: false, steps: null, error: 'not-integer' } : validateSteps(raw);
 		if (!check.ok) {
 			var message = invalidStepsMessage(check.error);
 			setInputError(block, message);

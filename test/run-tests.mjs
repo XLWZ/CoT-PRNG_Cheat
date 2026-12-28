@@ -803,6 +803,24 @@ async function main() {
 		const escEv = world.keydown(b2.querySelector('.cot-prngcheat-input'), 'Escape');
 		assert(escEv.defaultPrevented === true && api.state.expanded === false, 'Escape 收起抽屉');
 	}
+	{
+		// 浏览器对 <input type="number"> 中无法解析的输入（如 "1e+"）会给出空 value，
+		// 但 validity.badInput 为 true；此时应归类为“非整数”，而不是“空值”。
+		const world = makeWorld({ quiet: true });
+		world.click(world.blockQ('.cot-prngcheat-drawer-toggle'));
+		const input = world.blockQ('.cot-prngcheat-input');
+		Object.defineProperty(input, 'validity', {
+			configurable: true,
+			get() { return { badInput: true, valid: false }; }
+		});
+		input.value = '';
+		input.dispatchEvent(new world.window.Event('input', { bubbles: true }));
+		world.click(world.blockQ('.cot-prngcheat-roll'));
+		const err = world.blockQ('.cot-prngcheat-error');
+		assert(err.hidden === false && err.textContent === 'Enter a whole number from 1 to 10,000.', 'number 输入 badInput 归类为整数错误提示');
+		assert(world.prng.pull === 0 && world.randomCalls === 0, 'badInput 输入不消耗 PRNG 序列');
+		assert(world.api.state.lastError === 'Enter a whole number from 1 to 10,000.', 'badInput 错误写入 lastError');
+	}
 
 	section('作弊开关实时响应（#checkbox-cheatsenabled input/change）');
 	{
@@ -989,6 +1007,7 @@ async function main() {
 		assert(!/position\s*:\s*fixed/i.test(cssSource), '不使用 position: fixed（不遮挡 Mod 管理器与正文）');
 		assert(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(cssSource), '支持 prefers-reduced-motion');
 		const withoutComments = cssSource.replace(/\/\*[\s\S]*?\*\//g, '');
+		assert(/\.cot-prngcheat-error\s*\{[^}]*text-align\s*:\s*left\s*;/.test(withoutComments), '.cot-prngcheat-error 显式左对齐');
 		const preludes = [...withoutComments.matchAll(/([^{}]+)\{/g)]
 			.map((m) => m[1].trim())
 			.filter((p) => !p.startsWith('@') && !/^(\d+%|from|to)$/.test(p));

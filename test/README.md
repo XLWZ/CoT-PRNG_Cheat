@@ -23,7 +23,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
 
 `test/run-tests.mjs` 会优先从 `COT_TEST_DEPS` 指定的目录 `require('jsdom')` 与 `require('jquery')`；未设置时从本仓库的 `node_modules` 解析。
 
-当前测试共 **316** 项断言（`ALL PASSED (316 checks)`）。
+当前测试共 **320** 项断言（`ALL PASSED (320 checks)`）。
 
 ## 覆盖内容
 
@@ -72,6 +72,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
    - 展开/收起、`S.expanded`、`aria-expanded`、`+N ▾` / `+N ▴`、高亮激活态；
    - 自定义输入、`input` 事件记录、`Roll` 点击、回车提交、Escape 收起；
    - 非法输入内联提示、输入框标红、`S.lastError`，以及重新输入/成功后清除错误；
+   - `<input type="number">` 的 `validity.badInput`（例如浏览器中键入 `1e+`）归类为“非整数”提示而不是“空值”；
    - 展开状态与输入值在段落事件、侧边栏重渲染后保持。
 
 9. **作弊开关与选项开关**
@@ -87,7 +88,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
 
 11. **安全与样式隔离**
     - 恶意种子字符串（`<img ... onerror=...>`）不会生成元素或执行脚本，文本显示、截断与 `title` 都安全；
-    - CSS 中无 `position: fixed`；所有选择器类名、自定义属性和动画名均带 `cot-prngcheat-` 前缀；不使用 ID 选择器；支持 `prefers-reduced-motion`。
+    - CSS 中无 `position: fixed`；所有选择器类名、自定义属性和动画名均带 `cot-prngcheat-` 前缀；不使用 ID 选择器；支持 `prefers-reduced-motion`；`.cot-prngcheat-error` 显式 `text-align: left`。
 
 12. **元数据**
     - `boot.json` 的 `name`、`nickName`、`version`、`styleFileList`、`scriptFileList`、空的 `tweeFileList` / `imgFileList`、`additionFile`；
@@ -95,7 +96,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
 
 ## 真实游戏集成检查（可选，独立脚本）
 
-`npm test` 只运行 jsdom 单元测试（316 项断言），不启动浏览器。
+`npm test` 只运行 jsdom 单元测试（320 项断言），不启动浏览器。
 
 `test/real-game-check.mjs` 是单独运行的真实游戏冒烟检查：使用无头 Chromium + CDP 加载 CoT 的 ModLoader 页面，在页面导航前把 `dist/CoT-PRNG_Cheat-v<version>.zip` 追加进 `window.modDataValueZipList`，让 ModLoader 真实加载本 Mod，再通过真实 DOM 交互验证 26 项：
 

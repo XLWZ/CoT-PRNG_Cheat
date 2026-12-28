@@ -23,7 +23,7 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
 
 `test/run-tests.mjs` 会优先从 `COT_TEST_DEPS` 指定的目录 `require('jsdom')` 与 `require('jquery')`；未设置时从本仓库的 `node_modules` 解析。
 
-当前测试共 **320** 项断言（`ALL PASSED (320 checks)`）。
+当前测试共 **331** 项断言（`ALL PASSED (331 checks)`）。
 
 ## 覆盖内容
 
@@ -90,13 +90,18 @@ COT_TEST_DEPS=/home/xlwz/Games/CoT/mods/CoT-PregnancyCheat/node_modules npm test
     - 恶意种子字符串（`<img ... onerror=...>`）不会生成元素或执行脚本，文本显示、截断与 `title` 都安全；
     - CSS 中无 `position: fixed`；所有选择器类名、自定义属性和动画名均带 `cot-prngcheat-` 前缀；不使用 ID 选择器；支持 `prefers-reduced-motion`；`.cot-prngcheat-error` 显式 `text-align: left`。
 
-12. **元数据**
+12. **移动端触控与 Android 键盘**
+    - 自定义输入框具备 `inputmode="numeric"`、`enterkeyhint="done"`、`pattern="[0-9]*"`（保留原有 `type=number` 手动校验）；
+    - 顶栏与按钮具备 `touch-action: manipulation`、`user-select: none`、`-webkit-user-select: none`、`-webkit-tap-highlight-color: rgba(217, 131, 176, 0.22)`；Options 开关标签具备 `touch-action: manipulation`；输入框与信息区不禁用文本选择/输入；
+    - `@media (pointer: coarse), (max-width: 700px)` 下按钮与输入框的最小高度为 `2.35em` / `max(2.35em, 36px)`，按钮内容垂直居中且保持 4 列网格；侧边栏块增加 `margin-bottom: 2.4em` 底部留白，避免被左下角 Mod 管理器遮住；这些规则仅在触控/窄屏媒体查询中生效，桌面端不受影响。
+
+13. **元数据**
     - `boot.json` 的 `name`、`nickName`、`version`、`styleFileList`、`scriptFileList`、空的 `tweeFileList` / `imgFileList`、`additionFile`；
     - `package.json` 脚本与 devDependencies；`LICENSE`；`.gitignore`；打包脚本输出名称与 `--expect-version`。
 
 ## 真实游戏集成检查（可选，独立脚本）
 
-`npm test` 只运行 jsdom 单元测试（320 项断言），不启动浏览器。
+`npm test` 只运行 jsdom 单元测试（331 项断言），不启动浏览器。
 
 `test/real-game-check.mjs` 是单独运行的真实游戏冒烟检查：使用无头 Chromium + CDP 加载 CoT 的 ModLoader 页面，在页面导航前把 `dist/CoT-PRNG_Cheat-v<version>.zip` 追加进 `window.modDataValueZipList`，让 ModLoader 真实加载本 Mod，再通过真实 DOM 交互验证 26 项：
 

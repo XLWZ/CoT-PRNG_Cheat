@@ -658,6 +658,9 @@ async function main() {
 		assert(b.querySelector('.cot-prngcheat-drawer').hidden === true, '抽屉默认收起');
 		const input = b.querySelector('.cot-prngcheat-input');
 		assert(input.type === 'number' && input.min === '1' && input.max === '10000' && input.step === '1', '输入框 type/min/max/step 正确');
+		assert(input.getAttribute('inputmode') === 'numeric', '输入框 inputmode=numeric（Android 数字键盘）');
+		assert(input.getAttribute('enterkeyhint') === 'done', '输入框 enterkeyhint=done（Android 完成键）');
+		assert(input.getAttribute('pattern') === '[0-9]*', '输入框 pattern=[0-9]*');
 		assert(input.value === '25', '输入框默认 25');
 		assert(b.querySelectorAll('button').length === 5, '共有 5 个按钮（3 快捷 + 抽屉 + 消耗）');
 		assert(b.querySelectorAll('button').length === [...b.querySelectorAll('button')].filter((x) => x.type === 'button').length, '所有按钮均为 type=button');
@@ -1008,6 +1011,51 @@ async function main() {
 		assert(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(cssSource), '支持 prefers-reduced-motion');
 		const withoutComments = cssSource.replace(/\/\*[\s\S]*?\*\//g, '');
 		assert(/\.cot-prngcheat-error\s*\{[^}]*text-align\s*:\s*left\s*;/.test(withoutComments), '.cot-prngcheat-error 显式左对齐');
+
+		// 触屏防误选 / 防双击缩放（仅顶栏与按钮，不含输入框与信息区）
+		const headRule = withoutComments.match(/\.cot-prngcheat-head\s*\{([^}]*)\}/);
+		const btnRule = withoutComments.match(/\.cot-prngcheat-block\s+\.cot-prngcheat-btn\s*\{([^}]*)\}/);
+		const inputRule = withoutComments.match(/\.cot-prngcheat-block\s+\.cot-prngcheat-input\s*\{([^}]*)\}/);
+		const infoRule = withoutComments.match(/\.cot-prngcheat-info\s*\{([^}]*)\}/);
+		const labelRule = withoutComments.match(/\.cot-prngcheat-toggle-row\s+\.cot-prngcheat-toggle-label\s*\{([^}]*)\}/);
+		const hasTouchProps = (rule) => !!rule &&
+			/touch-action\s*:\s*manipulation\s*;/.test(rule[1]) &&
+			/(?:^|[;\s])user-select\s*:\s*none\s*;/.test(rule[1]) &&
+			/-webkit-user-select\s*:\s*none\s*;/.test(rule[1]) &&
+			/-webkit-tap-highlight-color\s*:\s*rgba\(217,\s*131,\s*176,\s*0\.22\)\s*;/.test(rule[1]);
+		assert(hasTouchProps(headRule), '顶栏具备 touch-action / 防误选 / tap 高亮属性');
+		assert(hasTouchProps(btnRule), '按钮具备 touch-action / 防误选 / tap 高亮属性');
+		assert(!!labelRule && /touch-action\s*:\s*manipulation\s*;/.test(labelRule[1]), 'Options 开关标签具备 touch-action: manipulation');
+		assert(
+			!!inputRule && !!infoRule &&
+			!/user-select\s*:\s*none\s*;/.test(inputRule[1]) &&
+			!/user-select\s*:\s*none\s*;/.test(infoRule[1]),
+			'输入框与信息区不禁用文本选择/输入'
+		);
+
+		// 移动端 / 触控设备：热区高度与底部 Mod 管理器留白
+		const mobileMatch = cssSource.match(/@media\s*\(\s*pointer\s*:\s*coarse\s*\)\s*,\s*\(\s*max-width\s*:\s*700px\s*\)\s*\{([\s\S]*?)\n\}/);
+		assert(!!mobileMatch, '包含 @media (pointer: coarse), (max-width: 700px) 触控媒体查询');
+		const mobileCss = mobileMatch ? mobileMatch[1] : '';
+		const mobileBlockRule = mobileCss.match(/\.cot-prngcheat-block\s*\{([^}]*)\}/);
+		const mobileBtnRule = mobileCss.match(/\.cot-prngcheat-block\s+\.cot-prngcheat-btn\s*\{([^}]*)\}/);
+		const mobileInputRule = mobileCss.match(/\.cot-prngcheat-block\s+\.cot-prngcheat-input\s*\{([^}]*)\}/);
+		assert(!!mobileBlockRule && /margin-bottom\s*:\s*2\.4em\s*;/.test(mobileBlockRule[1]), '移动端为左下角 Mod 管理器预留 2.4em 底部空间');
+		assert(
+			!!mobileBtnRule &&
+			/min-height\s*:\s*2\.35em\s*;/.test(mobileBtnRule[1]) &&
+			/min-height\s*:\s*max\(\s*2\.35em\s*,\s*36px\s*\)\s*;/.test(mobileBtnRule[1]) &&
+			/align-items\s*:\s*center\s*;/.test(mobileBtnRule[1]) &&
+			/justify-content\s*:\s*center\s*;/.test(mobileBtnRule[1]),
+			'移动端按钮高度至少 36px 且内容垂直居中'
+		);
+		assert(
+			!!mobileInputRule &&
+			/min-height\s*:\s*2\.35em\s*;/.test(mobileInputRule[1]) &&
+			/min-height\s*:\s*max\(\s*2\.35em\s*,\s*36px\s*\)\s*;/.test(mobileInputRule[1]),
+			'移动端输入框高度至少 36px'
+		);
+
 		const preludes = [...withoutComments.matchAll(/([^{}]+)\{/g)]
 			.map((m) => m[1].trim())
 			.filter((p) => !p.startsWith('@') && !/^(\d+%|from|to)$/.test(p));
